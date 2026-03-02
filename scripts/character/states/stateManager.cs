@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.InputSystem;
 
 public class stateManager : MonoBehaviour, IPointerClickHandler
 {
@@ -9,36 +9,43 @@ public class stateManager : MonoBehaviour, IPointerClickHandler
     [field: SerializeField] public Color moveColor { get; private set; }
     [field: SerializeField] public Color attckColor { get; private set; }
 
-    baseState currentState;
-    baseState previousState;
-    public idleState idle = new idleState();
-    public movingState moving = new movingState();
-    public attackingState attacking = new attackingState();
+    public baseState currentState;
+    public move moveHandler;
+    triangleStateFactory _states;
+
+
     private void Start()
     {
+        _states = new triangleStateFactory(this);
         renderer = GetComponent<SpriteRenderer>();
-        currentState = idle;
-        currentState.EnterState(this);
+        currentState = _states.Idle();
+
     }
 
     private void Update()
     {
-        currentState.UpdateState(this);
+        currentState.UpdateState();
+    }
+
+    public void OnClicked()
+    {
+        currentState.Perform();
     }
 
     public void OnPointerClick(PointerEventData eventData) {
-        currentState.Clicked(this);
+        currentState.Clicked();
     }
 
     public void switchState(baseState newState)
     {
-        previousState = currentState;
         currentState = newState;
-        currentState.EnterState(this);
+        currentState.EnterState();
     }
 
     public void colorChange(Color newColor)
     {
         renderer.color = newColor;
     }
+
+
 }

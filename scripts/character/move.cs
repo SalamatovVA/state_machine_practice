@@ -1,26 +1,26 @@
-using Unity.VisualScripting;
+using DG.Tweening;
 using UnityEngine;
-using UnityEngine.InputSystem;
+
 
 public class move : MonoBehaviour
 {
-    public InputActionReference moveControl;
+    Tween MoveAnimation;
+    [SerializeField] int _moveSpeed;
 
-    private void OnEnable()
+
+    void OnMove(Vector2 _newPosition)
     {
-        moveControl.action.performed += OnMove;
+        MoveAnimation = transform.DOMove(_newPosition, _moveSpeed).From(transform.position);
+        Debug.Log("I move");
     }
 
-
-
-    private void OnMove(InputAction.CallbackContext context)
+    public void TryMove()
     {
-        Debug.Log("move");
-        
-    }
-
-    private void OnDisable()
-    {
-        moveControl.action.performed -= OnMove;
+        Debug.Log("I try to move");
+        RaycastHit2D hit = Physics2D.Raycast(Vector2.zero, Vector2.zero);
+        if (hit.collider != null)
+        {
+            OnMove(Vector2.zero);
+        }
     }
 }

@@ -1,13 +1,20 @@
+using GameControl.Damage;
 using UnityEngine;
 
 public class attackingState : baseState
 {
-    public override void EnterState(stateManager triangle) {
-        triangle.colorChange(triangle.attckColor);
-        Debug.Log("Idle Triangle");
+    public attackingState(stateManager context, triangleStateFactory factory) : base(context, factory) {
+        EnterState();
     }
-    public override void UpdateState(stateManager triangle) { }
-    public override void Clicked(stateManager triangle) {
-        triangle.switchState(triangle.idle);
+    public override void EnterState() {
+        Ctx.colorChange(Ctx.attckColor);
+        Debug.Log("Attack Triangle");
+    }
+    public override void UpdateState() { }
+    public override void Clicked() {
+        SwitchState(Factory.Idle());
+    }
+    public override void Perform() {
+        
     }
 }

@@ -1,13 +1,21 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class movingState : baseState
 {
-    public override void EnterState(stateManager triangle) {
-        triangle.colorChange(triangle.moveColor);
+    public movingState(stateManager context, triangleStateFactory factory) : base(context, factory) {
+        EnterState();
+    }
+    public override void EnterState() {
+        Ctx.colorChange(Ctx.moveColor);
         Debug.Log("Moveing Triangle");
     }
-    public override void UpdateState(stateManager triangle) { }
-    public override void Clicked(stateManager triangle) {
-        triangle.switchState(triangle.attacking);
+    public override void UpdateState() { }
+    public override void Clicked() {
+        SwitchState(Factory.Attack());
+    }
+    public override void Perform()
+    {
+        Ctx.moveHandler.TryMove();
     }
 }
